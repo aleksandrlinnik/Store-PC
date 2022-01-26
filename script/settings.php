@@ -2,6 +2,7 @@
     // Общие сведенья о сайте
     $site_url = "http://store.com/";
     $site_file_server = "http://store.com/server/";
+    $site_name = "Electro.";
 
     // Загрузка информации
     $id = $_COOKIE['UserID'];
