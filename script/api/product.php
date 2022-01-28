@@ -10,7 +10,7 @@ if($_GET['id'] == ""){
 
 $mysqli = new mysqli("$mysql_host", "$mysql_username", "$mysql_password", "$mysql_database");
 if ($mysqli->connect_errno) {
-    header("Location: $site_url/500.php");
+    print(json_encode(array('error' => "server error (1)"), JSON_UNESCAPED_UNICODE));
     exit;
 }
 

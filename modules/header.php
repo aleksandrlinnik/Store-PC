@@ -60,43 +60,50 @@
 						<div class="col-md-3 clearfix">
 							<div class="header-ctn">
 								<!-- Cart -->
+								<?
+									$url = $site_url."script/api/list_cart.php?username=$_COOKIE[username]&password=$_COOKIE[password]";
+									$url = file_get_contents($url);
+									
+									$list_cart = json_decode($url, true);
+									
+								?>
 								<div class="dropdown">
 									<a class="dropdown-toggle" data-toggle="dropdown" aria-expanded="true">
 										<i class="fa fa-shopping-cart"></i>
 										<span>Корзина</span>
-										<div class="qty">3</div>
+										<div class="qty"><? echo(count($list_cart)); ?></div>
 									</a>
 									<div class="cart-dropdown">
 										<div class="cart-list">
-											<div class="product-widget">
-												<div class="product-img">
-													<img src="./img/product01.png" alt="">
-												</div>
-												<div class="product-body">
-													<h3 class="product-name"><a href="#">product name goes here</a></h3>
-													<h4 class="product-price"><span class="qty">1x</span>$980.00</h4>
-												</div>
-												<button class="delete"><i class="fa fa-close"></i></button>
-											</div>
+											
+											<?	
+												$price = 0;
+												for($i = 1; $i <= count($list_cart); $i++){
+													$price = $price + $list_cart[$i]['price'];
+													echo('
+														<div class="product-widget">
+															<div class="product-img">
+																<img src="'.$list_cart[$i]['image_promo'].'" alt="">
+															</div>
+															<div class="product-body">
+																<h3 class="product-name"><a href="product.php?id='.$list_cart[$i]['id'].'">'.$list_cart[$i]['name'].'</a></h3>
+																<h4 class="product-price"><span class="qty"></span>'.$list_cart[$i]['price'].'₽</h4>
+															</div>
+															<button onClick="delCart('.$list_cart[$i]['id'].');" class="delete"><i class="fa fa-close"></i></button>
+														</div>
+													');
+												}
+											?>
+											
 
-											<div class="product-widget">
-												<div class="product-img">
-													<img src="./img/product02.png" alt="">
-												</div>
-												<div class="product-body">
-													<h3 class="product-name"><a href="#">product name goes here</a></h3>
-													<h4 class="product-price"><span class="qty">3x</span>$980.00</h4>
-												</div>
-												<button class="delete"><i class="fa fa-close"></i></button>
-											</div>
 										</div>
 										<div class="cart-summary">
-											<small>3 Item(s) selected</small>
-											<h5>SUBTOTAL: $2940.00</h5>
+											<small><? echo(count($list_cart)); ?> элемента(-ов)</small>
+											<h5>Итог: <? echo($price); ?>₽</h5>
 										</div>
 										<div class="cart-btns">
-											<a href="#">View Cart</a>
-											<a href="#">Checkout  <i class="fa fa-arrow-circle-right"></i></a>
+											<a href="cart.php">Корзина</a>
+											<a href="checkout.php">Оформить  <i class="fa fa-arrow-circle-right"></i></a>
 										</div>
 									</div>
 								</div>

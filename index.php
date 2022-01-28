@@ -96,8 +96,54 @@
 		</div>
 		<!-- /SECTION -->
 
+		<!-- HOT DEAL SECTION -->
+		<div id="hot-deal" class="section">
+			<!-- container -->
+			<div class="container">
+				<!-- row -->
+				<div class="row">
+					<div class="col-md-12">
+						<div class="hot-deal">
+							<ul class="hot-deal-countdown">
+								<li>
+									<div>
+										<h3>02</h3>
+										<span>дня</span>
+									</div>
+								</li>
+								<li>
+									<div>
+										<h3>10</h3>
+										<span>часов</span>
+									</div>
+								</li>
+								<li>
+									<div>
+										<h3>34</h3>
+										<span>минуты</span>
+									</div>
+								</li>
+								<li>
+									<div>
+										<h3>40</h3>
+										<span>секунд</span>
+									</div>
+								</li>
+							</ul>
+							<h2 class="text-uppercase">Очень горячая распродажа</h2>
+							<p>Скидки на новую технику до 50%</p>
+							<a class="primary-btn cta-btn" href="#sale_block">Подробнее</a>
+						</div>
+					</div>
+				</div>
+				<!-- /row -->
+			</div>
+			<!-- /container -->
+		</div>
+		<!-- /HOT DEAL SECTION -->
+
 		<!-- SECTION -->
-		<div class="section">
+		<div class="section" id="sale_block">
 			<!-- container -->
 			<div class="container">
 				<!-- row -->
@@ -149,7 +195,7 @@
 												echo('
 														</div>
 														<div class="add-to-cart">
-															<button class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> В корзину</button>
+															<button onClick="addCart('.$new_products[$i]['id'].');" class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> В корзину</button>
 														</div>
 													</div>
 												');
@@ -171,52 +217,6 @@
 			<!-- /container -->
 		</div>
 		<!-- /SECTION -->
-
-		<!-- HOT DEAL SECTION -->
-		<div id="hot-deal" class="section">
-			<!-- container -->
-			<div class="container">
-				<!-- row -->
-				<div class="row">
-					<div class="col-md-12">
-						<div class="hot-deal">
-							<ul class="hot-deal-countdown">
-								<li>
-									<div>
-										<h3>02</h3>
-										<span>дня</span>
-									</div>
-								</li>
-								<li>
-									<div>
-										<h3>10</h3>
-										<span>часов</span>
-									</div>
-								</li>
-								<li>
-									<div>
-										<h3>34</h3>
-										<span>минуты</span>
-									</div>
-								</li>
-								<li>
-									<div>
-										<h3>40</h3>
-										<span>секунд</span>
-									</div>
-								</li>
-							</ul>
-							<h2 class="text-uppercase">Очень горячая распродажа</h2>
-							<p>Скидки на новую технику до 50%</p>
-							<a class="primary-btn cta-btn" href="#">Подробнее</a>
-						</div>
-					</div>
-				</div>
-				<!-- /row -->
-			</div>
-			<!-- /container -->
-		</div>
-		<!-- /HOT DEAL SECTION -->
 
 		<!-- SECTION -->
 		<div class="section">

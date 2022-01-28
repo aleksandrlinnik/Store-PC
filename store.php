@@ -174,7 +174,7 @@
 												echo('
 														</div>
 														<div class="add-to-cart">
-															<button class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> В корзину</button>
+															<button onClick="addCart('.$product[$i]['id'].');" class="add-to-cart-btn"><i class="fa fa-shopping-cart"></i> В корзину</button>
 														</div>
 													</div>
 												</div>');

@@ -1,0 +1,43 @@
+function addCart(product) {
+    $.ajax({
+
+        url: "../script/api/addCart.php",
+        dataType: "json",
+        method: "GET",
+        data: {
+            "username": getCookie('username'),
+            "password": getCookie('password'),
+            "product_id": product
+        },
+        success: function (data) {
+            console.log(data);
+            if(data.status == "product add cart"){
+                location.reload();
+            }else{
+                alert('Возникла ошибка: ' + data.error);
+            }
+        }
+    });
+}
+
+function delCart(product) {
+    $.ajax({
+
+        url: "../script/api/delCart.php",
+        dataType: "json",
+        method: "GET",
+        data: {
+            "username": getCookie('username'),
+            "password": getCookie('password'),
+            "product_id": product
+        },
+        success: function (data) {
+            console.log(data);
+            if(data.status == "product del cart"){
+                location.reload();
+            }else{
+                alert('Возникла ошибка: ' + data.error);
+            }
+        }
+    });
+}

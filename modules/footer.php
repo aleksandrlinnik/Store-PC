@@ -88,3 +88,6 @@
 			<!-- /bottom footer -->
 		</footer>
 		<!-- /FOOTER -->
+										
+		<script src="../js/cookies.js"></script>
+		<script src="../js/Cart.js"></script>
