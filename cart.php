@@ -1,5 +1,9 @@
 <?
 	require_once 'script/settings.php';
+	if($_COOKIE['username'] == "" || $_COOKIE['password'] == ""){
+		header('Location: login.php');
+		exit;
+	}
 ?>
 <!DOCTYPE html>
 <html lang="ru">

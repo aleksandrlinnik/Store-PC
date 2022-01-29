@@ -91,3 +91,4 @@
 										
 		<script src="../js/cookies.js"></script>
 		<script src="../js/Cart.js"></script>
+		<script src="../js/profile.js"></script>

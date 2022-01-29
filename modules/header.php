@@ -65,48 +65,56 @@
 									$url = file_get_contents($url);
 									
 									$list_cart = json_decode($url, true);
+
+									if($_COOKIE['username'] == "" || $_COOKIE['password'] == ""){
+
+									}else{
+										echo('
+										<div class="dropdown">
+										<a class="dropdown-toggle" data-toggle="dropdown" aria-expanded="true">
+											<i class="fa fa-shopping-cart"></i>
+											<span>Корзина</span>
+											<div class="qty">'.count($list_cart).'</div>
+										</a>
+										<div class="cart-dropdown">
+											<div class="cart-list">
+										');
+										$price = 0;
+										for($i = 1; $i <= count($list_cart); $i++){
+											$price = $price + $list_cart[$i]['price'];
+											echo('
+												<div class="product-widget">
+													<div class="product-img">
+														<img src="'.$list_cart[$i]['image_promo'].'" alt="">
+													</div>
+													<div class="product-body">
+														<h3 class="product-name"><a href="product.php?id='.$list_cart[$i]['id'].'">'.$list_cart[$i]['name'].'</a></h3>
+														<h4 class="product-price"><span class="qty"></span>'.$list_cart[$i]['price'].'₽</h4>
+													</div>
+													<button onClick="delCart('.$list_cart[$i]['id'].');" class="delete"><i class="fa fa-close"></i></button>
+												</div>
+											');
+										}
+										echo('
+											</div>
+												<div class="cart-summary">
+													<small>'.count($list_cart).' элемента(-ов)</small>
+													<h5>Итог: '.$price.'₽</h5>
+												</div>
+												<div class="cart-btns">
+													<a href="cart.php">Корзина</a>
+													<a href="checkout.php">Оформить  <i class="fa fa-arrow-circle-right"></i></a>
+												</div>
+											</div>
+										</div>
+										');
+									}
 									
 								?>
-								<div class="dropdown">
-									<a class="dropdown-toggle" data-toggle="dropdown" aria-expanded="true">
-										<i class="fa fa-shopping-cart"></i>
-										<span>Корзина</span>
-										<div class="qty"><? echo(count($list_cart)); ?></div>
-									</a>
-									<div class="cart-dropdown">
-										<div class="cart-list">
-											
-											<?	
-												$price = 0;
-												for($i = 1; $i <= count($list_cart); $i++){
-													$price = $price + $list_cart[$i]['price'];
-													echo('
-														<div class="product-widget">
-															<div class="product-img">
-																<img src="'.$list_cart[$i]['image_promo'].'" alt="">
-															</div>
-															<div class="product-body">
-																<h3 class="product-name"><a href="product.php?id='.$list_cart[$i]['id'].'">'.$list_cart[$i]['name'].'</a></h3>
-																<h4 class="product-price"><span class="qty"></span>'.$list_cart[$i]['price'].'₽</h4>
-															</div>
-															<button onClick="delCart('.$list_cart[$i]['id'].');" class="delete"><i class="fa fa-close"></i></button>
-														</div>
-													');
-												}
-											?>
-											
+								
 
-										</div>
-										<div class="cart-summary">
-											<small><? echo(count($list_cart)); ?> элемента(-ов)</small>
-											<h5>Итог: <? echo($price); ?>₽</h5>
-										</div>
-										<div class="cart-btns">
-											<a href="cart.php">Корзина</a>
-											<a href="checkout.php">Оформить  <i class="fa fa-arrow-circle-right"></i></a>
-										</div>
-									</div>
-								</div>
+
+										
 								<!-- /Cart -->
 
 								<!-- Menu Toogle -->

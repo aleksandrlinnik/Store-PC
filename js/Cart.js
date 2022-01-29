@@ -11,10 +11,14 @@ function addCart(product) {
         },
         success: function (data) {
             console.log(data);
-            if(data.status == "product add cart"){
+            if (data.status == "product add cart") {
                 location.reload();
-            }else{
-                alert('Возникла ошибка: ' + data.error);
+            } else {
+                if (data.error == "user no found" || data.error == "incorrect data") {
+                    document.location.href = "login.php";
+                } else {
+                    alert('Возникла ошибка: ' + data.error);
+                }
             }
         }
     });
@@ -33,10 +37,14 @@ function delCart(product) {
         },
         success: function (data) {
             console.log(data);
-            if(data.status == "product del cart"){
+            if (data.status == "product del cart") {
                 location.reload();
-            }else{
-                alert('Возникла ошибка: ' + data.error);
+            } else {
+                if (data.error == "user no found" || data.error == "incorrect data") {
+                    document.location.href = "login.php";
+                } else {
+                    alert('Возникла ошибка: ' + data.error);
+                }
             }
         }
     });
