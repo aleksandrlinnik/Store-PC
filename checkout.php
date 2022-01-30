@@ -1,5 +1,18 @@
 <?
 require_once 'script/settings.php';
+if ($_COOKIE['username'] == "" || $_COOKIE['password'] == "") {
+	header('Location: login.php');
+	exit;
+}
+
+$url = $site_url . "script/api/user_login.php?username=$_COOKIE[username]&password=$_COOKIE[password]";
+$url = file_get_contents($url);
+$user_info = json_decode($url, true);
+
+if ($user_info['error'] != "") {
+	header("Location: login.php");
+	exit();
+}
 ?>
 <!DOCTYPE html>
 <html lang="ru">
@@ -75,94 +88,19 @@ require_once 'script/settings.php';
 					<!-- Billing Details -->
 					<div class="billing-details">
 						<div class="section-title">
-							<h3 class="title">Billing address</h3>
+							<h3 class="title">Данные пользователя</h3>
 						</div>
 						<div class="form-group">
-							<input class="input" type="text" name="first-name" placeholder="First Name">
+							<input class="input" type="text" name="first-name" placeholder="Введите имя" value="<? echo ($user_info['user_name']); ?>" readonly>
 						</div>
 						<div class="form-group">
-							<input class="input" type="text" name="last-name" placeholder="Last Name">
+							<input class="input" type="text" name="last-name" placeholder="Введите фамилию" value="<? echo ($user_info['user_surname']); ?>" readonly>
 						</div>
 						<div class="form-group">
-							<input class="input" type="email" name="email" placeholder="Email">
-						</div>
-						<div class="form-group">
-							<input class="input" type="text" name="address" placeholder="Address">
-						</div>
-						<div class="form-group">
-							<input class="input" type="text" name="city" placeholder="City">
-						</div>
-						<div class="form-group">
-							<input class="input" type="text" name="country" placeholder="Country">
-						</div>
-						<div class="form-group">
-							<input class="input" type="text" name="zip-code" placeholder="ZIP Code">
-						</div>
-						<div class="form-group">
-							<input class="input" type="tel" name="tel" placeholder="Telephone">
-						</div>
-						<div class="form-group">
-							<div class="input-checkbox">
-								<input type="checkbox" id="create-account">
-								<label for="create-account">
-									<span></span>
-									Create Account?
-								</label>
-								<div class="caption">
-									<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt.</p>
-									<input class="input" type="password" name="password" placeholder="Enter Your Password">
-								</div>
-							</div>
+							<input class="input" type="email" name="email" placeholder="Введите адрес электронной почты" value="<? echo ($user_info['user_email']); ?>" readonly>
 						</div>
 					</div>
 					<!-- /Billing Details -->
-
-					<!-- Shiping Details -->
-					<div class="shiping-details">
-						<div class="section-title">
-							<h3 class="title">Shiping address</h3>
-						</div>
-						<div class="input-checkbox">
-							<input type="checkbox" id="shiping-address">
-							<label for="shiping-address">
-								<span></span>
-								Ship to a diffrent address?
-							</label>
-							<div class="caption">
-								<div class="form-group">
-									<input class="input" type="text" name="first-name" placeholder="First Name">
-								</div>
-								<div class="form-group">
-									<input class="input" type="text" name="last-name" placeholder="Last Name">
-								</div>
-								<div class="form-group">
-									<input class="input" type="email" name="email" placeholder="Email">
-								</div>
-								<div class="form-group">
-									<input class="input" type="text" name="address" placeholder="Address">
-								</div>
-								<div class="form-group">
-									<input class="input" type="text" name="city" placeholder="City">
-								</div>
-								<div class="form-group">
-									<input class="input" type="text" name="country" placeholder="Country">
-								</div>
-								<div class="form-group">
-									<input class="input" type="text" name="zip-code" placeholder="ZIP Code">
-								</div>
-								<div class="form-group">
-									<input class="input" type="tel" name="tel" placeholder="Telephone">
-								</div>
-							</div>
-						</div>
-					</div>
-					<!-- /Shiping Details -->
-
-					<!-- Order notes -->
-					<div class="order-notes">
-						<textarea class="input" placeholder="Order Notes"></textarea>
-					</div>
-					<!-- /Order notes -->
 				</div>
 
 				<!-- Order Details -->
@@ -192,54 +130,90 @@ require_once 'script/settings.php';
 								');
 							}
 							?>
-							
+
 
 						</div>
 						<div class="order-col">
 							<div><strong>ИТОГ</strong></div>
-							<div><strong class="order-total"><? echo($price); ?>₽</strong></div>
+							<div><strong class="order-total"><? echo ($price); ?>₽</strong></div>
 						</div>
 					</div>
-					<div class="payment-method">
+					<div class="point_of_issue">
+						<h4>Доставка</h4>
 						<div class="input-radio">
 							<input type="radio" name="payment" id="payment-1">
 							<label for="payment-1">
 								<span></span>
-								Direct Bank Transfer
+								Самовывоз
 							</label>
-							<div class="caption">
-								<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+							<div class="caption" style="box-sizing: border-box;padding-left: 30px;">
+								<?
+									$url = $site_url."script/api/point_of_issue.php";
+									$url = file_get_contents($url);
+									
+									$point_of_issue = json_decode($url, true);
+									for($i = 1; $i <= count($point_of_issue); $i++){
+										echo('
+										<div class="input-radio">
+											<input type="radio" name="point_of_issue" id="point_of_issue-'.$point_of_issue[$i]['id'].'">
+											<label for="point_of_issue-'.$point_of_issue[$i]['id'].'">
+												<span></span>
+												'.$point_of_issue[$i]['address'].'
+											</label>
+											<div class="caption">
+												<p>Телефон: '.$point_of_issue[$i]['phone'].'<br>Часы работы: '.$point_of_issue[$i]['working_hours'].'</p>
+											</div>
+										</div>
+										');
+									}
+								?>
 							</div>
 						</div>
 						<div class="input-radio">
 							<input type="radio" name="payment" id="payment-2">
 							<label for="payment-2">
 								<span></span>
-								Cheque Payment
+								Курьерская доставка
 							</label>
 							<div class="caption">
-								<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+								<p>В течении нескольких минут с Вами свяжется наш представитель.</p>
+							</div>
+						</div>
+					</div>
+					<div class="payment-method">
+						<h4>Способ оплаты</h4>
+						<div class="input-radio">
+							<input type="radio" name="payment_method" id="payment_method-1">
+							<label for="payment_method-1">
+								<span></span>
+								Наличный расчёт
+							</label>
+							<div class="caption">
+								<p>Расчет в точке вручения товара.</p>
 							</div>
 						</div>
 						<div class="input-radio">
-							<input type="radio" name="payment" id="payment-3">
-							<label for="payment-3">
+							<input type="radio" name="payment_method" id="payment_method-2">
+							<label for="payment_method-2">
 								<span></span>
-								Paypal System
+								Банковская карта
 							</label>
 							<div class="caption">
-								<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+								<p>Оплата картой через сайт.</p>
+							</div>
+						</div>
+						<div class="input-radio">
+							<input type="radio" name="payment_method" id="payment_method-3">
+							<label for="payment_method-3">
+								<span></span>
+								Денежный перевод
+							</label>
+							<div class="caption">
+								<p>Оплата при помощи денежного перевода в банке.</p>
 							</div>
 						</div>
 					</div>
-					<div class="input-checkbox">
-						<input type="checkbox" id="terms">
-						<label for="terms">
-							<span></span>
-							I've read and accept the <a href="#">terms & conditions</a>
-						</label>
-					</div>
-					<a href="#" class="primary-btn order-submit">Place order</a>
+					<a href="#" class="primary-btn order-submit">Оформить заказ</a>
 				</div>
 				<!-- /Order Details -->
 			</div>

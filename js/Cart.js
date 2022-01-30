@@ -49,3 +49,32 @@ function delCart(product) {
         }
     });
 }
+
+function addComm(product) {
+    event.preventDefault();
+    var comm = document.getElementById('comments_text').value;
+    $.ajax({
+
+        url: "../script/api/product_comm.php",
+        dataType: "json",
+        method: "GET",
+        data: {
+            "username": getCookie('username'),
+            "password": getCookie('password'),
+            "product_id": product,
+            "comm":comm
+        },
+        success: function (data) {
+            console.log(data);
+            if (data.status == "comment add") {
+                location.reload();
+            } else {
+                if (data.error == "user no found" || data.error == "incorrect data") {
+                    document.location.href = "login.php";
+                } else {
+                    alert('Возникла ошибка: ' + data.error);
+                }
+            }
+        }
+    });
+}

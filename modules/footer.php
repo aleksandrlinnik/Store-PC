@@ -53,8 +53,8 @@
 							<div class="footer">
 								<h3 class="footer-title">Сервис</h3>
 								<ul class="footer-links">
-									<li><a href="#">Мой аккаунт</a></li>
-									<li><a href="#">Корзина</a></li>
+									<li><a href="my.php">Мой аккаунт</a></li>
+									<li><a href="cart.php">Корзина</a></li>
 								</ul>
 							</div>
 						</div>

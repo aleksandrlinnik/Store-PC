@@ -9,7 +9,7 @@
 						<li><a href="#"><i class="fa fa-map-marker"></i> пр. Театральный, д. 13</a></li>
 					</ul>
 					<ul class="header-links pull-right">
-						<li><a href="#"><i class="fa fa-user-o"></i> Мой аккаунт</a></li>
+						<li><a href="my.php"><i class="fa fa-user-o"></i> Мой аккаунт</a></li>
 					</ul>
 				</div>
 			</div>

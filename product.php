@@ -333,8 +333,8 @@ if ($product['id'] != $_GET['id']) {
 												<div class="col-md-3">
 													<div id="review-form">
 														<form class="review-form">
-															<textarea class="input" placeholder="Ваш комментарий"></textarea>
-															<div class="input-rating">
+															<textarea id="comments_text" class="input" placeholder="Ваш комментарий"></textarea>
+															<!-- <div class="input-rating">
 																<span>Ваша оценка: </span>
 																<div class="stars">
 																	<input id="star5" name="rating" value="5" type="radio"><label for="star5"></label>
@@ -343,8 +343,8 @@ if ($product['id'] != $_GET['id']) {
 																	<input id="star2" name="rating" value="2" type="radio"><label for="star2"></label>
 																	<input id="star1" name="rating" value="1" type="radio"><label for="star1"></label>
 																</div>
-															</div>
-															<button class="primary-btn">Отправить</button>
+															</div>-->
+															<button onClick="addComm('.$_GET['id'].');" class="primary-btn">Отправить</button>
 														</form>
 													</div>
 												</div>
