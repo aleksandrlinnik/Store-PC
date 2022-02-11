@@ -147,7 +147,7 @@
 					<ul class="main-nav nav navbar-nav">
 						<li><a href="/">Главная</a></li>
 						<li><a href="store.php">Магазин</a></li>
-						<li><a href="#">Адреса выдачи</a></li>
+						<li><a href="geo.php">Адреса выдачи</a></li>
 					</ul>
 					<!-- /NAV -->
 				</div>
