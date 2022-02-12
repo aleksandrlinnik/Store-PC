@@ -30,13 +30,16 @@
                 <a href="products.php"><i class="material-icons-two-tone">view_list</i>Товары</a>
             </li>
             <li>
-                <a href="products.php"><i class="material-icons-two-tone">list_alt</i>Заказы</a>
+                <a href="orders.php"><i class="material-icons-two-tone">list_alt</i>Заказы</a>
             </li>
             <li>
                 <a href="comm.php"><i class="material-icons-two-tone">question_answer</i>Комментарии</a>
             </li>
             <li>
                 <a href="users.php"><i class="material-icons-two-tone">supervisor_account</i>Пользователи</a>
+            </li>
+            <li>
+                <a href="cart.php"><i class="material-icons-two-tone">supervisor_account</i>Корзина пользователей</a>
             </li>
         </ul>
     </div>
